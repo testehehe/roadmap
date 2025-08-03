@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ghost Hacker Roadmap">
+  <title>Ghost Hacker Roadmap</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="apple-touch-icon" href="https://via.placeholder.com/180x180.png?text=GH">
+  <link rel="manifest" href="/manifest.json">
+  <style>
+    :root {
+      --primary: #0a192f;
+      --secondary: #172a45;
+      --accent: #64ffda;
+      --accent-secondary: #7b2cbf;
+      --text: #ccd6f6;
+      --text-secondary: #8892b0;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Fira Code', monospace;
+    }
+    body {
+      background-color: var(--primary);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      border-bottom: 2px solid var(--accent);
+      background: linear-gradient(180deg, var(--secondary), var(--primary));
+    }
+    h1 {
+      color: var(--accent);
+      font-size: 2rem;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px var(--accent);
+    }
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+    .roadmap-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .year {
+      width: 95%;
+      max-width: 900px;
+      margin-bottom: 20px;
+      border: 1px solid var(--accent-secondary);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+    .year:hover {
+      transform: translateY(-5px);
+    }
+    .year-header {
+      background-color: var(--secondary);
+      padding: 15px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    .year-header:hover {
+      background-color: var(--accent-secondary);
+      box-shadow: 0 0 15px var(--accent-secondary);
+    }
+    .year-title {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--accent);
+    }
+    .year-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      background-color: rgba(10, 25, 47, 0.9);
+    }
+    .year-content.active {
+      max-height: 6000px;
+    }
+    .quarter {
+      margin: 15px;
+      border-left: 3px solid var(--accent);
+      padding-left: 15px;
+      position: relative;
+    }
+    .quarter::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .quarter-header {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      transition: color 0.3s ease;
+    }
+    .quarter-header:hover {
+      color: var(--accent);
+    }
+    .quarter-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .quarter-content.active {
+      max-height: 4000px;
+    }
+    .month {
+      margin: 10px 0 10px 15px;
+      border-left: 2px solid var(--text-secondary);
+      padding-left: 15px;
+      position: relative;
+    }
+    .month::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 10px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--text-secondary);
+    }
+    .month-header {
+      font-size: 1rem;
+      margin-bottom: 5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      transition: color 0.3s ease;
+    }
+    .month-header:hover {
+      color: var(--accent);
+    }
+    .month-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .month-content.active {
+      max-height: 3000px;
+    }
+    .week {
+      margin: 8px 0;
+      padding: 10px;
+      background-color: rgba(23, 42, 69, 0.7);
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+    .week:hover {
+      background-color: rgba(23, 42, 69, 1);
+    }
+    .week-header {
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .week-content {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .milestone {
+      margin: 15px 0;
+      padding: 10px;
+      background-color: rgba(100, 255, 218, 0.2);
+      border-left: 4px solid var(--accent);
+      border-radius: 5px;
+    }
+    .milestone-title {
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .toggle-icon {
+      transition: transform 0.3s ease;
+    }
+    .toggle-icon.active {
+      transform: rotate(90deg);
+    }
+    .progress-bar {
+      position: sticky;
+      top: 10px;
+      width: 95%;
+      max-width: 900px;
+      margin: 20px auto;
+      background-color: var(--secondary);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 10px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      transition: width 0.5s ease;
+    }
+    .install-prompt {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--secondary);
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 15px var(--accent);
+      display: none;
+      z-index: 100;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .install-prompt.show {
+      display: block;
+      animation: slideUp 0.5s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .close-prompt {
+      margin-left: 10px;
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: bold;
+    }
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+      .year {
+        width: 100%;
+      }
+      .year-title {
+        font-size: 1.2rem;
+      }
+      .quarter-header {
+        font-size: 1rem;
+      }
+      .month-header {
+        font-size: 0.9rem;
+      }
+      .week-content {
+        font-size: 0.8rem;
+      }
+      .install-prompt {
+        bottom: 10px;
+        right: 10px;
+        font-size: 0.8rem;
+        padding: 8px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ultimate Ghost Hacker Roadmap</h1>
+    <div class="subtitle">Top 0.000001% Anonymous Whitehat Hacker - 4 Year Journey</div>
+  </header>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+  </div>
+  <div class="roadmap-container" id="roadmap">
+    <!-- Year 1 -->
+    <div class="year">
+      <div class="year-header" onclick="toggleYear(this)" aria-expanded="false" aria-controls="year1-content">
+        <div class="year-title">Year 1: Foundations & Total Invisibility</div>
+        <div class="toggle-icon"><i class="fas fa-chevron-right"></i></div>
+      </div>
+      <div class="year-content" id="year1-content">
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q1-y1-content">
+            <span>Months 1-3: Core Tech & OPSEC</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q1-y1-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m1-y1-content">
+                <span>Month 1</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m1-y1-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Install Kali Linux (VM). Learn 10 basic commands (ls, cd, cat). Watch TryHackMe intro (1h). Set up ProtonMail (30 min).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Study Linux file systems (/etc, /var). Complete TryHackMe Linux Fundamentals (3h). Write Python "Hello World" script (30 min).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Learn TCP/IP, DNS. Complete TryHackMe Network Fundamentals (3h). Write Python file reader (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review Linux commands (30 min/day). Do 1 TryHackMe room (30 min). Set up AWS Free Tier account (1h).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m2-y1-content">
+                <span>Month 2</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m2-y1-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Master grep, awk, sed. Complete TryHackMe Linux Path (4h). Write Python log parser (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Study HTTP/HTTPS, OSI model. Complete TryHackMe Network Path (3h). Deploy AWS EC2 instance (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Learn Python loops/conditionals. Write port scanner (2h). Set up Tails OS (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review Python basics (30 min/day). Do 1 TryHackMe room (30 min). Journal OPSEC habits (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m3-y1-content">
+                <span>Month 3</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m3-y1-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Master Linux permissions (chmod). Complete TryHackMe Pre-Security (5h). Write Python automation script (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Study packet structure. Complete TryHackMe Wireshark intro (2h). Set up alias GitHub (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Learn EXIF metadata risks. Practice with exiftool (1h). Complete TryHackMe Pre-Security (5h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review Linux/networking (30 min/day). Do 1 TryHackMe room (30 min). Secure alias accounts (30 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Set up secure Linux environment.<br>Write 5 Python scripts (e.g., port scanner).<br>Complete TryHackMe Pre-Security Path (40+ rooms).<br>Create burner email, alias GitHub (no real-name traces).<br>Deploy AWS EC2 instance (free tier).</div>
+            </div>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q2-y1-content">
+            <span>Months 4-6: Scripting & Anonymity Layers</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q2-y1-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m4-y1-content">
+                <span>Month 4</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m4-y1-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Learn Bash for loops, cron. Write automation script (1h). Complete TryHackMe Linux Path (3h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Study Python requests, BeautifulSoup. Write web scraper (2h). Set up Tor Browser (30 min).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Learn SSH, key-based auth. Complete TryHackMe SSH module (2h). Study AWS IAM (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review Bash/Python (30 min/day). Do 1 TryHackMe room (30 min). Secure Signal setup (30 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m5-y1-content">
+                <span>Month 5</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m5-y1-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Master Python socket programming. Write network tool (2h). Complete TryHackMe Jr. PenTester (4h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Learn C pointers. Write simple C program (1h). Study S3 permissions (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Set up private GitHub repo. Push scripts (1h). Complete TryHackMe Cloud Security intro (2h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review Python/C (30 min/day). Do 1 TryHackMe room (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m6-y1-content">
+                <span>Month 6</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m6-y1-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Build Python “Network Info” tool (2h). Complete TryHackMe Jr. PenTester (4h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Study C memory allocation. Write C program (1h). Find S3 misconfig (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Deepen Tor usage. Research anonymously (1h). Complete TryHackMe Cloud Path (3h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review Bash/C (30 min/day). Do 1 TryHackMe room (30 min). Journal OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Build Python “Network Info” tool (IP, ports).<br>Complete TryHackMe Jr. Penetration Tester Path (30+ rooms).<br>Set up private GitHub repo under alias.<br>Find 1-2 misconfigured S3 buckets (lab).</div>
+            </div>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q3-y1-content">
+            <span>Months 7-9: Web, Packets & Social Engineering</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q3-y1-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m7-y1-content">
+                <span>Month 7</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m7-y1-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Learn HTML, CSS basics. Build simple webpage (1h). Complete TryHackMe Web Fundamentals (2h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Study JavaScript, cookies. Complete TryHackMe Web Path (3h). Set up Wireshark (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Capture HTTP traffic in Wireshark (1h). Learn pretexting (1h). Complete OverTheWire Bandit 1-3 (2h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review web basics (30 min/day). Do 1 TryHackMe room (30 min). Set up MySudo (30 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m8-y1-content">
+                <span>Month 8</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m8-y1-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Learn HTTP requests, sessions. Complete TryHackMe Web Path (3h). Capture HTTPS traffic (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Study phishing techniques (legal). Craft phishing email (CTF, 1h). Complete OverTheWire Bandit 4-7 (2h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Enumerate S3 buckets with Pacu (lab, 1h). Complete TryHackMe Cloud Recon (2h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review Wireshark/phishing (30 min/day). Do 1 OverTheWire level (30 min). Secure Signal (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m9-y1-content">
+                <span>Month 9</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m9-y1-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Deepen JavaScript (DOM). Complete TryHackMe Web Path (3h). Analyze TCP handshake (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Execute legal phishing CTF (1h). Complete OverTheWire Bandit 8-10 (2h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Build anonymous GitHub profile. Push CTF write-up (1h). Enumerate Azure AD (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review web/packets (30 min/day). Do 1 TryHackMe room (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Capture HTTP login in Wireshark (lab).<br>Build anonymous GitHub profile.<br>Solve 10 OverTheWire Bandit levels.<br>Craft legal phishing email (CTF).</div>
+            </div>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q4-y1-content">
+            <span>Months 10-12: Footprints, Mobile & AI Intro</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q4-y1-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m10-y1-content">
+                <span>Month 10</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m10-y1-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Learn metadata removal with exiftool (1h). Complete HTB Academy intro (2h). Set up Bitwarden (30 min).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Study Android app structure, ADB. Set up Genymotion (1h). Complete HTB Academy module (2h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Learn Scikit-learn basics. Build simple ML classifier (1h). Audit old accounts (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review metadata/ML (30 min/day). Do 1 HTB Academy task (30 min). Secure GPG setup (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m11-y1-content">
+                <span>Month 11</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m11-y1-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Decompile Android APK (lab, 1h). Complete HTB Academy module (2h). Study ML for security (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Remove metadata from 5 files (1h). Complete HTB Academy module (2h). Write ML model (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Publish CTF write-up under alias (1h). Complete HTB Academy module (2h). Study ADB commands (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review Android/ML (30 min/day). Do 1 HTB Academy task (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m12-y1-content">
+                <span>Month 12</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m12-y1-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Build ML model for vuln prediction (2h). Complete HTB Academy module (2h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Deepen Android hacking (lab, 1h). Complete HTB Academy module (2h). Secure alias accounts (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Write second CTF write-up (1h). Study GPG encryption (1h). Complete HTB Academy module (2h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review ML/Android (30 min/day). Do 1 HTB Academy task (30 min). Journal OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Anonymize all old accounts.<br>Complete first HTB Academy module.<br>Publish first CTF write-up under alias.<br>Decompile Android APK (lab).<br>Build simple ML model (e.g., vuln type prediction).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Year 2 -->
+    <div class="year">
+      <div class="year-header" onclick="toggleYear(this)" aria-expanded="false" aria-controls="year2-content">
+        <div class="year-title">Year 2: Toolsmith, Bug Hunter & Cloud Mastery</div>
+        <div class="toggle-icon"><i class="fas fa-chevron-right"></i></div>
+      </div>
+      <div class="year-content" id="year2-content">
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q1-y2-content">
+            <span>Months 13-15: Web Hacking & Cloud Exploitation</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q1-y2-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m13-y2-content">
+                <span>Month 13</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m13-y2-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Study SQLi, XSS. Complete TryHackMe OWASP Path (3h). Set up NordVPN (30 min).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Write subdomain brute-forcer (Python, 2h). Study AWS misconfigs (1h). Explore LLM persona generation (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Exploit XSS in lab (1h). Complete TryHackMe Cloud Security (2h). Set up Tor + VPN (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review OWASP (30 min/day). Do 1 TryHackMe room (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m14-y2-content">
+                <span>Month 14</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m14-y2-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Study CSRF. Complete TryHackMe OWASP Path (3h). Exploit S3 bucket (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Build advanced phishing campaign (CTF, 1h). Complete TryHackMe Cloud Path (2h). Test LLM persona (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Write enumeration tool (Python, 2h). Submit bug bounty report (1h). Secure VPN setup (30 min).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review cloud/phishing (30 min/day). Do 1 TryHackMe room (30 min). Journal OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m15-y2-content">
+                <span>Month 15</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m15-y2-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Exploit CSRF in lab (1h). Complete TryHackMe Cloud Security (3h). Deepen LLM research (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Study IAM roles. Exploit Azure misconfig (lab, 1h). Test phishing CTF (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Submit second bug bounty report (1h). Push scripts to GitHub (1h). Audit VPN + Tor (30 min).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review OWASP/cloud (30 min/day). Do 1 TryHackMe room (30 min). Secure alias (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Submit first bug bounty report (HackerOne/Bugcrowd).<br>Write subdomain brute-forcer (Python).<br>Complete TryHackMe Cloud Security Path.<br>Exploit cloud vuln (lab).<br>Test LLM-generated burner persona (basic).</div>
+            </div>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q2-y2-content">
+            <span>Months 16-18: Bug Bounty, DSA & Mobile</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q2-y2-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m16-y2-content">
+                <span>Month 16</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m16-y2-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Study recon techniques. Complete HTB Academy recon (2h). Solve 5 LeetCode problems (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Analyze Android APK with MobSF (1h). Build ML recon tool (1h). Study CCSDS protocols (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Submit bug bounty report (1h). Solve 5 LeetCode problems (1h). Set up HackRF One (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review recon (30 min/day). Do 1 HTB task (30 min). Secure Chromebook (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m17-y2-content">
+                <span>Month 17</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m17-y2-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Study vuln chaining. Complete HTB Academy module (2h). Solve 5 LeetCode problems (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Test iOS IPA (lab, 1h). Deepen ML recon tool (1h). Study satellite telemetry (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Submit bug bounty report (1h). Solve 5 LeetCode problems (1h). Test HackRF setup (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review mobile/ML (30 min/day). Do 1 HTB task (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m18-y2-content">
+                <span>Month 18</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m18-y2-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Earn first bug bounty ($50–$500). Complete HTB Academy module (2h). Solve 5 LeetCode problems (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Deepen Android hacking (lab, 1h). Push ML tool to GitHub (1h). Study CCSDS vulns (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Solve 5 LeetCode problems (1h). Complete HTB Academy module (2h). Test SDR lab (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review bug bounty (30 min/day). Do 1 HTB task (30 min). Secure alias (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Earn first bug bounty ($50–$500).<br>Create private GitHub repo for scripts.<br>Solve 100 LeetCode problems.<br>Find Android app vuln (lab).<br>Build ML-based recon tool.<br>Set up basic SDR lab.</div>
+            </div>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q3-y2-content">
+            <span>Months 19-21: Network, Kubernetes & Social Engineering</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q3-y2-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m19-y2-content">
+                <span>Month 19</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m19-y2-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Learn Nmap basics, NSE scripts. Complete TryHackMe Nmap Path (3h). Study quantum basics (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Build phishing campaign (CTF, 1h). Complete HTB K8s intro (2h). Set up Proxychains (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Run Nmap stealth scan (lab, 1h). Study K8s RBAC (1h). Simulate Shor’s algorithm (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review Nmap/phishing (30 min/day). Do 1 TryHackMe room (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m20-y2-content">
+                <span>Month 20</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m20-y2-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Deepen Nmap scripting. Complete TryHackMe Nmap Path (3h). Study K8s misconfigs (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Execute phishing CTF (1h). Complete HTB K8s module (2h). Deepen Qiskit (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Test K8s misconfig (lab, 1h). Push phishing scripts to GitHub (1h). Study quantum key distribution (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review K8s/quantum (30 min/day). Do 1 HTB task (30 min). Secure proxy chain (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m21-y2-content">
+                <span>Month 21</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m21-y2-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Run legal K8s pentest (HTB, 2h). Complete TryHackMe Nmap Path (2h). Simulate quantum attack (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Deepen phishing pretexting (1h). Complete HTB K8s module (2h). Study quantum vulns (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Set up Tor + VPN + proxy chain (1h). Push Nmap scripts to GitHub (1h). Test Qiskit (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review Nmap/K8s (30 min/day). Do 1 HTB task (30 min). Journal OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Run legal pentest on HackTheBox K8s machine.<br>Set up Tor + VPN chaining.<br>Execute legal phishing CTF.<br>Simulate Shor’s algorithm (lab).</div>
+            </div>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q4-y2-content">
+            <span>Months 22-24: API, Browser & Networking</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q4-y2-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m22-y2-content">
+                <span>Month 22</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m22-y2-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Study JWT, OAuth. Complete TryHackMe API Path (3h). Set up Veracrypt (30 min).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Test DOM-based XSS (lab, 1h). Complete HTB Browser module (2h). Study EEG basics (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Exploit API vuln (lab, 1h). Push scripts to GitHub (1h). Research Nullcon/BSides (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review API/XSS (30 min/day). Do 1 HTB task (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m23-y2-content">
+                <span>Month 23</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m23-y2-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Study GraphQL vulns. Complete TryHackMe API Path (3h). Test EEG headset (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Exploit WebKit vuln (lab, 1h). Complete HTB Browser module (2h). Plan conference attendance (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Submit bug bounty report (1h). Set up air-gapped USB (1h). Study neurosecurity (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review API/browser (30 min/day). Do 1 HTB task (30 min). Secure USB (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m24-y2-content">
+                <span>Month 24</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m24-y2-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Find DOM-based XSS (lab, 1h). Complete TryHackMe API Path (2h). Test EEG signals (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Submit 3-5 bug bounty reports (2h). Attend Nullcon/BSides (virtual, 2h). Deepen neurosecurity (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Exploit GraphQL vuln (lab, 1h). Push scripts to GitHub (1h). Secure conference OPSEC (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review browser/API (30 min/day). Do 1 HTB task (30 min). Journal OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Report 3-5 bug bounties under alias.<br>Attend security conference (student ticket).<br>Find DOM-based XSS (lab).<br>Test EEG headset (lab).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Year 3 -->
+    <div class="year">
+      <div class="year-header" onclick="toggleYear(this)" aria-expanded="false" aria-controls="year3-content">
+        <div class="year-title">Year 3: Exploit, Reversing & Full-Spectrum Red Teaming</div>
+        <div class="toggle-icon"><i class="fas fa-chevron-right"></i></div>
+      </div>
+      <div class="year-content" id="year3-content">
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q1-y3-content">
+            <span>Months 25-27: Assembly, Reversing & Kubernetes</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q1-y3-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m25-y3-content">
+                <span>Month 25</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m25-y3-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Learn x86 assembly, registers. Complete HTB Academy reversing (2h). Study GAN basics (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Disassemble binary with Ghidra (1h). Complete HTB K8s module (2h). Set up Qubes OS (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Solve crackme (legal, 1h). Study K8s pod escapes (1h). Test basic GAN (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review assembly/K8s (30 min/day). Do 1 HTB task (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m26-y3-content">
+                <span>Month 26</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m26-y3-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Deepen assembly (stack). Complete HTB Academy reversing (2h). Study adversarial ML (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Analyze ELF binary (1h). Exploit K8s RBAC (lab, 1h). Test GAN for phishing (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Set up VPS lab (2h). Solve crackme (1h). Push scripts to GitHub (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review reversing/K8s (30 min/day). Do 1 HTB task (30 min). Secure Qubes (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m27-y3-content">
+                <span>Month 27</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m27-y3-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Pivot in VPS lab (2h). Complete HTB K8s module (2h). Deepen GAN research (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Solve crackme (1h). Exploit K8s pod escape (lab, 1h). Test adversarial ML (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Deepen assembly (calling conventions). Complete HTB Academy reversing (2h). Push scripts (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review pivoting/GANs (30 min/day). Do 1 HTB task (30 min). Journal OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Disassemble binary in Ghidra.<br>Solve 5 crackmes (legal).<br>Exploit K8s RBAC vuln (lab).<br>Pivot from web to cloud in VPS lab.<br>Test basic adversarial ML (lab).</div>
+            </div>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q2-y3-content">
+            <span>Months 28-30: Exploitation, Mobile & Hardware</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q2-y3-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m28-y3-content">
+                <span>Month 28</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m28-y3-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Study buffer overflows. Complete Protostar exploit (2h). Set up BladeRF (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Exploit Android vuln (lab, 1h). Dump firmware (JTAG, 1h). Study GPS spoofing (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Write buffer overflow exploit (lab, 1h). Complete HTB mobile module (2h). Test GPS spoofing (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review exploits/satellite (30 min/day). Do 1 HTB task (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m29-y3-content">
+                <span>Month 29</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m29-y3-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Deepen Android hacking (lab, 1h). Complete Protostar exploit (2h). Study satellite vulns (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Bypass EDR in VPS lab (2h). Dump firmware (UART, 1h). Test GPS spoofing (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Write mobile exploit (lab, 1h). Complete HTB mobile module (2h). Push scripts to GitHub (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review mobile/satellite (30 min/day). Do 1 HTB task (30 min). Secure alias (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m30-y3-content">
+                <span>Month 30</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m30-y3-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Write buffer overflow exploit (lab, 1h). Complete HTB mobile module (2h). Deepen GPS spoofing (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Test iOS jailbreaking (lab, 1h). Bypass EDR in lab (1h). Study satellite protocols (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Complete Mythic C2 setup (lab, 2h). Push exploit scripts (1h). Test BladeRF (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review exploits/C2 (30 min/day). Do 1 HTB task (30 min). Journal OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Write buffer overflow exploit (lab).<br>Exploit Android app vuln (lab).<br>Dump firmware from owned device.<br>Bypass EDR in VPS lab.<br>Perform GPS spoofing (lab).</div>
+            </div>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q3-y3-content">
+            <span>Months 31-33: Firmware, IoT & Physical Security</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q3-y3-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m31-y3-content">
+                <span>Month 31</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m31-y3-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Analyze IoT firmware with Binwalk (1h). Complete HTB IoT module (2h). Study smart contracts (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Practice lockpicking (lab, 1h). Study npm/pip risks (1h). Set up multi-stage VPS lab (2h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Perform UART attack (lab, 1h). Complete HTB IoT module (2h). Test smart contract vuln (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review firmware/blockchain (30 min/day). Do 1 HTB task (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m32-y3-content">
+                <span>Month 32</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m32-y3-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Perform JTAG attack (lab, 1h). Complete HTB IoT module (2h). Deepen smart contract study (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Clone RFID (lab, 1h). Create mock malicious package (lab, 1h). Test multi-stage attack (lab, 2h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Deepen firmware analysis (1h). Push scripts to GitHub (1h). Find reentrancy vuln (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review IoT/blockchain (30 min/day). Do 1 HTB task (30 min). Secure alias (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m33-y3-content">
+                <span>Month 33</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m33-y3-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Complete multi-stage VPS attack (2h). Complete HTB IoT module (2h). Test smart contract vuln (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Deepen lockpicking (lab, 1h). Study supply chain attacks (1h). Push blockchain scripts (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Perform chip-off attack (lab, 1h). Complete Dependency-Track setup (1h). Study Ethereum (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review physical/blockchain (30 min/day). Do 1 HTB task (30 min). Journal OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Analyze IoT firmware.<br>Pick basic lock (lab).<br>Create mock malicious package (lab).<br>Complete multi-stage VPS attack.<br>Find smart contract vuln (lab).</div>
+            </div>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q4-y3-content">
+            <span>Months 34-36: AI-Assisted Hacking & Reputation</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q4-y3-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m34-y3-content">
+                <span>Month 34</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m34-y3-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Study AI-driven fuzzing (AFL++, 1h). Complete HTB AI module (2h). Set up burner VPS (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Build AI recon script (Python, 2h). Test LLM for phishing (lab, 1h). Submit bug bounty report (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Deepen adversarial ML (1h). Complete HTB red team module (2h). Push AI scripts to GitHub (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review AI/recon (30 min/day). Do 1 HTB task (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m35-y3-content">
+                <span>Month 35</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m35-y3-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Study LLM prompt injection (1h). Complete HTB AI module (2h). Test burner VPS chain (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Automate vuln scanning with AI (2h). Complete HTB red team module (2h). Publish CTF write-up (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Exploit LLM vuln (lab, 1h). Submit bug bounty report (1h). Deepen Tor + VPS setup (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review AI/red team (30 min/day). Do 1 HTB task (30 min). Secure alias (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m36-y3-content">
+                <span>Month 36</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m36-y3-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Build AI-driven exploit tool (2h). Complete HTB red team module (2h). Study DEFCON talks (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Test AI exploit tool (lab, 1h). Submit 3-5 bug bounty reports (2h). Plan DEFCON attendance (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Deepen AI fuzzing (1h). Push AI exploit scripts to GitHub (1h). Secure DEFCON OPSEC (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review AI/red team (30 min/day). Do 1 HTB task (30 min). Journal OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Build AI-driven exploit tool (lab).<br>Submit 5-7 bug bounties under alias.<br>Publish 2 CTF write-ups.<br>Exploit LLM vuln (lab).<br>Attend DEFCON/BSides (virtual).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Year 4 -->
+    <div class="year">
+      <div class="year-header" onclick="toggleYear(this)" aria-expanded="false" aria-controls="year4-content">
+        <div class="year-title">Year 4: Elite Hacking & Global Impact</div>
+        <div class="toggle-icon"><i class="fas fa-chevron-right"></i></div>
+      </div>
+      <div class="year-content" id="year4-content">
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q1-y4-content">
+            <span>Months 37-39: Advanced Red Teaming & Zero-Days</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q1-y4-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m37-y4-content">
+                <span>Month 37</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m37-y4-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Study advanced persistence (C2, 1h). Complete HTB red team module (2h). Research zero-day trends (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Build custom C2 framework (2h). Test persistence in VPS lab (1h). Study kernel exploits (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Find zero-day in OSS (lab, 2h). Submit bug bounty report (1h). Push C2 scripts to GitHub (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review C2/zero-days (30 min/day). Do 1 HTB task (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m38-y4-content">
+                <span>Month 38</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m38-y4-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Deepen kernel exploit study (1h). Complete HTB red team module (2h). Test C2 in lab (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Exploit kernel vuln (lab, 1h). Submit 2-3 bug bounty reports (2h). Study APT techniques (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Build zero-day PoC (lab, 2h). Complete HTB red team module (2h). Secure VPS chain (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review kernel/C2 (30 min/day). Do 1 HTB task (30 min). Secure alias (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m39-y4-content">
+                <span>Month 39</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m39-y4-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Test APT simulation (lab, 2h). Complete HTB red team module (2h). Deepen zero-day research (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Submit zero-day report (1h). Push C2 framework to GitHub (1h). Study post-quantum crypto (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Complete full red team sim (lab, 2h). Submit bug bounty report (1h). Test post-quantum crypto (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review red team/zero-days (30 min/day). Do 1 HTB task (30 min). Journal OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Build custom C2 framework (lab).<br>Find and report zero-day in OSS.<br>Complete full red team simulation (lab).<br>Submit 5-7 bug bounties.<br>Test post-quantum crypto (lab).</div>
+            </div>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q2-y4-content">
+            <span>Months 40-42: Advanced AI & Supply Chain Attacks</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q2-y4-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m40-y4-content">
+                <span>Month 40</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m40-y4-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Study AI-driven supply chain attacks (1h). Complete HTB AI module (2h). Set up air-gapped lab (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Build AI exploit chain (lab, 2h). Test supply chain vuln (lab, 1h). Submit bug bounty report (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Deepen adversarial AI (1h). Complete HTB supply chain module (2h). Push AI scripts to GitHub (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review AI/supply chain (30 min/day). Do 1 HTB task (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m41-y4-content">
+                <span>Month 41</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m41-y4-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Test AI-driven malware (lab, 1h). Complete HTB supply chain module (2h). Study blockchain vulns (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Exploit supply chain vuln (lab, 1h). Submit 2-3 bug bounty reports (2h). Deepen blockchain study (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Build AI recon tool (2h). Complete HTB AI module (2h). Test blockchain vuln (lab, 1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review supply chain/AI (30 min/day). Do 1 HTB task (30 min). Secure alias (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m42-y4-content">
+                <span>Month 42</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m42-y4-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Simulate supply chain attack (lab, 2h). Complete HTB supply chain module (2h). Deepen AI malware (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Submit 3-5 bug bounty reports (2h). Push supply chain scripts to GitHub (1h). Study DEFCON talks (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Test AI-driven C2 (lab, 1h). Complete HTB AI module (2h). Secure air-gapped lab (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review AI/supply chain (30 min/day). Do 1 HTB task (30 min). Journal OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Simulate supply chain attack (lab).<br>Build AI-driven exploit chain (lab).<br>Submit 7-10 bug bounties.<br>Test blockchain vuln (lab).<br>Secure air-gapped lab.</div>
+            </div>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q3-y4-content">
+            <span>Months 43-45: Hardware Hacking & Global Recognition</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q3-y4-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m43-y4-content">
+                <span>Month 43</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m43-y4-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Study side-channel attacks (1h). Complete HTB hardware module (2h). Research Pwn2Own (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Perform power analysis attack (lab, 1h). Submit bug bounty report (1h). Study quantum hardware (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Test fault injection (lab, 1h). Complete HTB hardware module (2h). Push scripts to GitHub (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review hardware/quantum (30 min/day). Do 1 HTB task (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m44-y4-content">
+                <span>Month 44</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m44-y4-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Deepen side-channel attacks (1h). Complete HTB hardware module (2h). Plan Pwn2Own submission (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Test timing attack (lab, 1h). Submit 2-3 bug bounty reports (2h). Study quantum crypto (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Exploit hardware vuln (lab, 1h). Complete HTB hardware module (2h). Push scripts to GitHub (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review hardware/Pwn2Own (30 min/day). Do 1 HTB task (30 min). Secure alias (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m45-y4-content">
+                <span>Month 45</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m45-y4-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Submit Pwn2Own PoC (2h). Complete HTB hardware module (2h). Deepen quantum crypto (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Test side-channel attack (lab, 1h). Submit 3-5 bug bounty reports (2h). Study DEFCON talks (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Exploit firmware vuln (lab, 1h). Push hardware scripts to GitHub (1h). Secure Pwn2Own OPSEC (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review hardware/quantum (30 min/day). Do 1 HTB task (30 min). Journal OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Submit Pwn2Own PoC.<br>Perform side-channel attack (lab).<br>Exploit hardware vuln (lab).<br>Submit 7-10 bug bounties.<br>Test quantum crypto (lab).</div>
+            </div>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="quarter-header" onclick="toggleQuarter(this)" aria-expanded="false" aria-controls="q4-y4-content">
+            <span>Months 46-48: Elite Status & Legacy Building</span>
+            <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+          </div>
+          <div class="quarter-content" id="q4-y4-content">
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m46-y4-content">
+                <span>Month 46</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m46-y4-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Study nation-state APT techniques (1h). Complete HTB elite module (2h). Build public CTF (2h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Simulate APT attack (lab, 2h). Submit bug bounty report (1h). Publish CTF write-up (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Deepen AI-driven C2 (1h). Complete HTB elite module (2h). Push CTF scripts to GitHub (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review APT/CTF (30 min/day). Do 1 HTB task (30 min). Audit OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m47-y4-content">
+                <span>Month 47</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m47-y4-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Study zero-click exploits (1h). Complete HTB elite module (2h). Host CTF event (2h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Test zero-click PoC (lab, 2h). Submit 2-3 bug bounty reports (2h). Publish CTF write-up (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Deepen APT simulation (lab, 1h). Complete HTB elite module (2h). Push scripts to GitHub (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review zero-click/CTF (30 min/day). Do 1 HTB task (30 min). Secure alias (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="month">
+              <div class="month-header" onclick="toggleMonth(this)" aria-expanded="false" aria-controls="m48-y4-content">
+                <span>Month 48</span>
+                <span class="toggle-icon"><i class="fas fa-chevron-right"></i></span>
+              </div>
+              <div class="month-content" id="m48-y4-content">
+                <div class="week">
+                  <div class="week-header">Week 1</div>
+                  <div class="week-content">Submit elite bug bounty ($5k+, 2h). Complete HTB elite module (2h). Finalize CTF event (2h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 2</div>
+                  <div class="week-content">Test full APT chain (lab, 2h). Publish 2 CTF write-ups (1h). Study DEFCON talks (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 3</div>
+                  <div class="week-content">Achieve top 100 on HackerOne (2h). Push final scripts to GitHub (1h). Secure legacy OPSEC (1h).</div>
+                </div>
+                <div class="week">
+                  <div class="week-header">Week 4 (Exams?)</div>
+                  <div class="week-content">Review APT/elite (30 min/day). Do 1 HTB task (30 min). Journal final OPSEC (15 min).</div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone-title">Milestones</div>
+              <div class="milestone-content">Achieve top 100 on HackerOne/Bugcrowd.<br>Host public CTF event.<br>Submit elite bug bounty ($5k+).<br>Test zero-click exploit (lab).<br>Simulate nation-state APT attack (lab).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    function toggleYear(element) {
+      const content = element.nextElementSibling;
+      const icon = element.querySelector('.toggle-icon i');
+      const isExpanded = element.getAttribute('aria-expanded') === 'true';
+      element.setAttribute('aria-expanded', !isExpanded);
+      content.classList.toggle('active');
+      icon.classList.toggle('fa-chevron-right');
+      icon.classList.toggle('fa-chevron-down');
+      updateProgress();
+    }
+
+    function toggleQuarter(element) {
+      const content = element.nextElementSibling;
+      const icon = element.querySelector('.toggle-icon i');
+      const isExpanded = element.getAttribute('aria-expanded') === 'true';
+      element.setAttribute('aria-expanded', !isExpanded);
+      content.classList.toggle('active');
+      icon.classList.toggle('fa-chevron-right');
+      icon.classList.toggle('fa-chevron-down');
+      updateProgress();
+    }
+
+    function toggleMonth(element) {
+      const content = element.nextElementSibling;
+      const icon = element.querySelector('.toggle-icon i');
+      const isExpanded = element.getAttribute('aria-expanded') === 'true';
+      element.setAttribute('aria-expanded', !isExpanded);
+      content.classList.toggle('active');
+      icon.classList.toggle('fa-chevron-right');
+      icon.classList.toggle('fa-chevron-down');
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const totalSections = document.querySelectorAll('.year-header, .quarter-header, .month-header').length;
+      const expandedSections = document.querySelectorAll('.year-content.active, .quarter-content.active, .month-content.active').length;
+      const progress = (expandedSections / totalSections) * 100;
+      document.getElementById('progressFill').style.width = `${progress}%`;
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installPrompt').classList.add('show');
+    });
+
+    function hideInstallPrompt() {
+      document.getElementById('installPrompt').classList.remove('show');
+    }
+
+    document.getElementById('installPrompt').addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          console.log('User installed the app');
+        }
+        deferredPrompt = null;
+        hideInstallPrompt();
+      }
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').then(reg => {
+          console.log('Service Worker registered', reg);
+        }).catch(err => {
+          console.log('Service Worker registration failed', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
